@@ -1,0 +1,29 @@
+groups:
+  - name: tenant_alerts
+    rules:
+      - alert: ServiceDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} down"
+          description: "{{ $labels.instance }} has been down for more than 1 minute."
+
+      - alert: HighLatency
+        expr: probe_duration_seconds > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Latency on {{ $labels.instance }}"
+          description: "{{ $labels.instance }} has latency greater than 500ms."
+
+      - alert: DatabaseDown
+        expr: mysql_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MySQL Database is Down"
+          description: "MySQL Exporter cannot reach the database cluster."
