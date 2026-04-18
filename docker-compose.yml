@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: global_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - wp_network
+
+  wp1:
+    image: wordpress:latest
+    container_name: tenant1_wordpress
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: tenant1_user
+      WORDPRESS_DB_PASSWORD: tenant1_pass
+      WORDPRESS_DB_NAME: tenant1_db
+    volumes:
+      - wp1_data:/var/www/html
+    networks:
+      - wp_network
+    depends_on:
+      - db
+
+  wp2:
+    image: wordpress:latest
+    container_name: tenant2_wordpress
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: tenant2_user
+      WORDPRESS_DB_PASSWORD: tenant2_pass
+      WORDPRESS_DB_NAME: tenant2_db
+    volumes:
+      - wp2_data:/var/www/html
+    networks:
+      - wp_network
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:latest
+    container_name: reverse_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - wp_network
+    depends_on:
+      - wp1
+      - wp2
+
+  ci_watcher:
+    image: docker:cli
+    container_name: pipeline_watcher
+    restart: unless-stopped
+    environment:
+      - HOST_PWD=${PWD}
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /app
+    entrypoint: ["ash", "./watch.sh"]
+    networks:
+      - wp_network
+
+networks:
+  wp_network:
+    driver: bridge
+
+volumes:
+  db_data:
+  wp1_data:
+  wp2_data:
