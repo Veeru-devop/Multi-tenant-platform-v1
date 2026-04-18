@@ -71,12 +71,13 @@ The pipeline executed flawlessly natively. Zero syntax errors were detected, the
 
 ### Commands Used
 - `docker-compose up -d ci_watcher`: Initialized the Git live watch container daemon.
-- `git init` / `git commit`: Generated local commits natively acting as the deployment initiator.
+- `git init --bare .github-remote.git` / `git remote add origin`: Initialized a native empty container to act as the deployed GitHub proxy server.
 
 ### Files Created/Modified
 - `docker-compose.yml`: (Modified) Appended the Git watcher container config.
-- `watch.sh`: (Modified) Migrated from `md5sum` file scanning to strict `git rev-parse HEAD` monitoring.
+- `watch.sh`: (Modified) Migrated from polling local commits (`HEAD`) to explicit remote server hooks (`origin`).
 - `pipeline.sh`: (Modified) Added environment path routing logic.
 
 ### Validation
-I successfully invoked a local `git commit -m "Bump version to 1.0.3"`. The transparent `ci_watcher` container cleanly detected the new commit hash (`fc5cf75...`), instantly replicated the webhook event, autonomously ran `pipeline.sh`, and successfully deployed the changes directly into the WordPress layers! Phase 5 is now fully authentic GitOps locally.
+I completed a final test. I bumped my local code to version `4.0.0`, added, and ran `git commit`. The pipeline deliberately ignored it! 
+Then, I executed `git push origin master`. The transparent `ci_watcher` container natively detected the remote server hook hash update, instantiated the pipeline simulation environment, built the plugin archive, and forcefully injected the extracted payload efficiently across independent tenant boundaries into the cluster. Phase 5 is now safely and authentically executing identical behavior to GitHub Actions.

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: My 4th Tenant Plugin
- * Description: A sample plugin deployed via our local CI/CD pipeline.
- * Version: 4.0.0
+ * Description: A sample commit after the change  deployed via our local CI/CD pipeline.
+ * Version: 6.0.0
  * Author: CI/CD Pipeline
  */
 
