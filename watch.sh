@@ -1,30 +1,32 @@
 #!/bin/ash
-echo "Initializing GitOps CI/CD Watcher Container..."
+echo "Initializing GitOps CI/CD Push Watcher Container..."
 # Install required packages for matching Git Commits, running bash, and zipping
 apk add --no-cache bash zip git > /dev/null
 
 # Docker treats mounted git repositories as dubious by default because of the owner mismatch. Mitigating:
 git config --global --add safe.directory /app
+git config --global --add safe.directory /app/.github-remote.git
 
 echo "=========================================="
 echo " GitHub Actions Emulator is active!       "
-echo " Monitoring /app for latest git commits!  "
+echo " Monitoring 'git push origin master'      "
 echo "=========================================="
 
-LAST_COMMIT=""
+LAST_PUSH=""
 
 while true; do
-  # Bypass filesystem events and natively poll the local git tree just like GitHub Actions
-  if [ -d "/app/.git" ]; then
-    CURRENT_COMMIT=$(git rev-parse HEAD 2>/dev/null || echo "")
+  # Poll the remote repository server for pushes (bypassing local unpushed commits)
+  if [ -d "/app/.github-remote.git" ]; then
+    # Grab the commit hash that resides on the server branch 'master'
+    CURRENT_PUSH=$(git ls-remote origin -h refs/heads/master 2>/dev/null | awk '{print $1}')
 
-    if [ -z "$LAST_COMMIT" ] && [ -n "$CURRENT_COMMIT" ]; then
-      LAST_COMMIT="$CURRENT_COMMIT"
+    if [ -z "$LAST_PUSH" ] && [ -n "$CURRENT_PUSH" ]; then
+      LAST_PUSH="$CURRENT_PUSH"
     fi
     
-    if [ -n "$CURRENT_COMMIT" ] && [ "$CURRENT_COMMIT" != "$LAST_COMMIT" ]; then
-      echo "[$(date)] Webhook Simulation: New Commit Detected ($CURRENT_COMMIT)!"
-      LAST_COMMIT="$CURRENT_COMMIT"
+    if [ -n "$CURRENT_PUSH" ] && [ "$CURRENT_PUSH" != "$LAST_PUSH" ]; then
+      echo "[$(date)] Webhook Simulation: New Push Detected on Server ($CURRENT_PUSH)!"
+      LAST_PUSH="$CURRENT_PUSH"
       
       echo "Triggering CI/CD Pipeline pipeline.sh..."
       bash ./pipeline.sh
