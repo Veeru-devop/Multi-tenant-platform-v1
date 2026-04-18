@@ -13,7 +13,7 @@ services:
     networks:
       - wp_network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password" ]
       interval: 10s
       timeout: 5s
       retries: 4
@@ -74,7 +74,7 @@ services:
       - .:/app
       - /var/run/docker.sock:/var/run/docker.sock
     working_dir: /app
-    entrypoint: ["ash", "./watch.sh"]
+    entrypoint: [ "ash", "./watch.sh" ]
     environment:
       - HOST_PWD=${PWD}
 

@@ -32,11 +32,16 @@ Write-Host "Trivy Scan Passed!" -ForegroundColor Green
 # Write-Host "OWASP Scan Complete. Report at src-plugin/security-report/" -ForegroundColor Green
 
 # STEP 4: Build plugin.zip
-Write-Host "`n[4/5] Building plugin artifact (plugin.zip)..." -ForegroundColor Yellow
-if (Test-Path "build") { Remove-Item -Recurse -Force "build" }
-New-Item -ItemType Directory -Path "build" | Out-Null
-Compress-Archive -Path "src-plugin/my-tenant-plugin" -DestinationPath "build/my-tenant-plugin.zip" -Force
-Write-Host "Artifact generated at: build/my-tenant-plugin.zip" -ForegroundColor Green
+Write-Host "`n[4/5] Building plugin artifact..." -ForegroundColor Yellow
+if (-not (Test-Path "build")) { New-Item -ItemType Directory -Path "build" | Out-Null }
+
+# Dynamically parse the PHP file to extract version strings
+$versionMatch = Select-String -Path "src-plugin/my-tenant-plugin/my-tenant-plugin.php" -Pattern "Version:\s*([0-9\.]+)"
+$version = if ($versionMatch) { $versionMatch.Matches.Groups[1].Value } else { "latest" }
+
+Write-Host "Extracted Version: $version"
+Compress-Archive -Path "src-plugin/my-tenant-plugin" -DestinationPath "build/my-tenant-plugin-v$version.zip" -Force
+Write-Host "Artifact generated at: build/my-tenant-plugin-v$version.zip" -ForegroundColor Green
 
 # STEP 5: Deploy to WordPress Containers
 Write-Host "`n[5/5] Deploying to active tenants..." -ForegroundColor Yellow

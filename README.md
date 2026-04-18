@@ -1,13 +1,3 @@
-# Enterprise WordPress Multi-Tenant Architecture
-![Bootstrapper](https://img.shields.io/badge/Orchestrator-Docker_Compose-blue)
-![Pipeline](https://img.shields.io/badge/Automated_CI%2FCD-Github_Actions_Emulator-green)
-![Security](https://img.shields.io/badge/Security-Trivy_%2B_OWASP-red)
-
-A submission-ready, highly isolated multi-tenant deployment architecture utilizing Native Docker. 
-This configuration runs autonomous web deployments, executes industry-grade DevSecOps gating, natively routes traffic securely through Nginx reverse proxies, and monitors metric outputs via Prometheus.
-
-<br>
-
 ## 🚀 Quick Start (One-Command Setup)
 
 To execute this architecture natively bypassing all manual container linkages:
@@ -22,6 +12,11 @@ To execute this architecture natively bypassing all manual container linkages:
 ```
 
 These scripts sequentially invoke the entire cluster. It heavily leverages **Docker Healthchecks** to deliberately halt your WordPress deployments until the MySQL datastores are officially structured. No manual intervention is required.
+
+### Deep Teardown (Clean State)
+If you wish to cleanly purge your local system after testing (Destroying all persistent datastores, containers, custom networks, and heavy Docker Images):
+**Windows**: `.\clean.ps1`
+**MacOS/Linux**: `./clean.sh`
 
 <br>
 
