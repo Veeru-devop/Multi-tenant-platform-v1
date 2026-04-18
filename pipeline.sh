@@ -15,7 +15,7 @@ fi
 
 # STEP 1: PHP Lint
 echo -e "\n\033[1;33m[1/5] Running PHP Lint via Docker...\033[0m"
-docker run --rm -v "$PLUGIN_VOL" php:8.2-cli php -l /app/my-tenant-plugin.php
+docker run --rm -v "$PLUGIN_VOL" php:8.2-cli php -l /app/my-tenant-plugin/my-tenant-plugin.php
 echo -e "\033[1;32mPHP Lint Passed!\033[0m"
 
 # STEP 2: Trivy Filesystem Scan
