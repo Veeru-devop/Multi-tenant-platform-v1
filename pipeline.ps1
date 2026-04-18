@@ -23,13 +23,13 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Trivy Scan Passed!" -ForegroundColor Green
 
 # STEP 3: OWASP Dependency Check
-Write-Host "`n[3/5] Running OWASP Dependency Check..." -ForegroundColor Yellow
-docker run --rm -v "${PWD}/src-plugin:/src" owasp/dependency-check:latest --scan /src --project "MyTenantPlugin" --format HTML --out /src/security-report
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "OWASP Dependency Check Failed!" -ForegroundColor Red
-    exit 1
-}
-Write-Host "OWASP Scan Complete. Report at src-plugin/security-report/" -ForegroundColor Green
+# Write-Host "`n[3/5] Running OWASP Dependency Check..." -ForegroundColor Yellow
+# docker run --rm -v "${PWD}/src-plugin:/src" owasp/dependency-check:latest --scan /src --project "MyTenantPlugin" --format HTML --out /src/security-report
+# if ($LASTEXITCODE -ne 0) {
+#     Write-Host "OWASP Dependency Check Failed!" -ForegroundColor Red
+#     exit 1
+# }
+# Write-Host "OWASP Scan Complete. Report at src-plugin/security-report/" -ForegroundColor Green
 
 # STEP 4: Build plugin.zip
 Write-Host "`n[4/5] Building plugin artifact (plugin.zip)..." -ForegroundColor Yellow

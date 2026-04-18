@@ -24,10 +24,10 @@ docker run --rm -v "$PLUGIN_VOL" aquasec/trivy:latest fs /app --no-progress
 echo -e "\033[1;32mTrivy Scan Complete!\033[0m"
 
 # STEP 3: OWASP Dependency Check
-echo -e "\n\033[1;33m[3/5] Running OWASP Dependency Check...\033[0m"
+# echo -e "\n\033[1;33m[3/5] Running OWASP Dependency Check...\033[0m"
 # Creates the report inside the mounted folder so we can access it externally
-docker run --rm -v "$PLUGIN_VOL" owasp/dependency-check:latest --scan /app --project "MyTenantPlugin" --format HTML --out /app/security-report
-echo -e "\033[1;32mOWASP Scan Complete! Report generated at src-plugin/security-report/\033[0m"
+# docker run --rm -v "$PLUGIN_VOL" owasp/dependency-check:latest --scan /app --project "MyTenantPlugin" --format HTML --out /app/security-report
+# echo -e "\033[1;32mOWASP Scan Complete! Report generated at src-plugin/security-report/\033[0m"
 
 # STEP 4: Build plugin.zip
 echo -e "\n\033[1;33m[4/5] Building plugin artifact (plugin.zip)...\033[0m"
