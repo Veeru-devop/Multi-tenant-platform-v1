@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: My 5th Tenant Plugin
+ * Plugin Name: My 7th Tenant Plugin
  * Description: A sample commit after the change  deployed via our local CI/CD pipeline.
  * Version: 6.0.0
  * Author: CI/CD Pipeline
