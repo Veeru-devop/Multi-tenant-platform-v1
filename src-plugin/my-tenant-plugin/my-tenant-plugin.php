@@ -2,16 +2,17 @@
 /**
  * Plugin Name: My Tenant Plugin
  * Description: A sample plugin deployed via our local CI/CD pipeline.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Author: CI/CD Pipeline
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+if (!defined('ABSPATH')) {
+  exit; // Exit if accessed directly
 }
 
-function my_tenant_plugin_admin_notice() {
-    echo '<div class="notice notice-success is-dismissible">
+function my_tenant_plugin_admin_notice()
+{
+  echo '<div class="notice notice-success is-dismissible">
             <p><strong>My Tenant Plugin (v1.0.3)</strong> - Successfully deployed via GitHub Actions Emulator commit!</p>
           </div>';
 }

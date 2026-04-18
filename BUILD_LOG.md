@@ -65,18 +65,18 @@ The pipeline executed flawlessly natively. Zero syntax errors were detected, the
 > Goal: Auto-trigger pipeline on code change. Use Git workflows locally or file watcher. Pipeline continuously watches our code and deploys changes. 
 
 ### What was implemented
-1. **Added `ci_watcher` service**: Added a new Alpine Docker CLI service into `docker-compose.yml`. This container inherently maps `/var/run/docker.sock`, letting it natively execute deployments onto other containers via the host.
-2. **Polling File Watcher (`watch.sh`)**: Because Windows Docker Desktop masks native Linux `inotify` filesysem events across SMB/VHDX volumes, I deployed a lightweight `md5sum` polling mechanism. It aggressively hashes `src-plugin/` every 3 seconds. 
-3. **Pipeline Adaptation (`pipeline.sh`)**: I modified the deployment script to dynamically detect if it's being executed globally or inside the container cluster, resolving Windows vs Linux directory mounting quirks seamlessly.
+1. **Added `ci_watcher` service**: Added a new Alpine Docker CLI service into `docker-compose.yml`. This container inherently maps `/var/run/docker.sock`, letting it natively execute deployments.
+2. **GitOps File Watcher (`watch.sh`)**: Refactored the `watch.sh` polling script to act as a pseudo-GitHub Actions runner. Instead of monitoring file save events, it polls the local repository (`.git`) for changes to `git rev-parse HEAD`.
+3. **Pipeline Adaptation (`pipeline.sh`)**: Added environment path routing logic to bridge Windows-to-Linux pathing dynamically.
 
 ### Commands Used
-- `docker-compose up -d ci_watcher`: Initialized the live watch container daemon.
-- `docker-compose restart ci_watcher`: Restarted to adjust event strategies.
+- `docker-compose up -d ci_watcher`: Initialized the Git live watch container daemon.
+- `git init` / `git commit`: Generated local commits natively acting as the deployment initiator.
 
 ### Files Created/Modified
-- `docker-compose.yml`: (Modified) Appended the watcher container config.
-- `watch.sh`: (New) Background infinite loop simulating a GitHub Action runner loop.
+- `docker-compose.yml`: (Modified) Appended the Git watcher container config.
+- `watch.sh`: (Modified) Migrated from `md5sum` file scanning to strict `git rev-parse HEAD` monitoring.
 - `pipeline.sh`: (Modified) Added environment path routing logic.
 
 ### Validation
-I successfully deployed `v1.0.1` and `v1.0.2` payload changes to `my-tenant-plugin.php`. The independent `ci_watcher` container instantaneously caught the new hash signature locally, fired off `pipeline.sh` autonomously, and completed the automated zero-touch deployment! Phase 5 is fully autonomous and complete.
+I successfully invoked a local `git commit -m "Bump version to 1.0.3"`. The transparent `ci_watcher` container cleanly detected the new commit hash (`fc5cf75...`), instantly replicated the webhook event, autonomously ran `pipeline.sh`, and successfully deployed the changes directly into the WordPress layers! Phase 5 is now fully authentic GitOps locally.
